@@ -1,10 +1,10 @@
-# VivaahFlow — Wedding Seating & Operations Platform
+# Shaadi Seating — Wedding Seating & Operations Platform
 
-VivaahFlow (the application UI currently brands itself as **Shaadi Seating**) is a wedding guest-management and seating-operations platform. It helps an organizer maintain a guest roster, model family and interpersonal relationships, define mandatory seating constraints and weighted preferences, generate and validate a seating plan, make controlled manual edits, preview last-minute changes, preserve plan versions, and share private guest seat lookups.
+**Shaadi Seating** is a wedding guest-management and seating-operations platform. It helps an organizer maintain a guest roster, model family and interpersonal relationships, define mandatory seating constraints and weighted preferences, generate and validate a seating plan, make controlled manual edits, preview last-minute changes, preserve plan versions, and share private guest seat lookups.
 
 The repository implements a full-stack TypeScript application using React, Vite, Node.js and SQLite. Its seating engine is a deterministic, bounded heuristic optimizer with an independent validator; it is **not** a machine-learning model and does **not** guarantee a globally optimal solution.
 
-> **Project status:** The application is deployed on AWS Lightsail in the Mumbai region and is publicly accessible at [https://shaadindecember.duckdns.org](https://shaadindecember.duckdns.org). The deployment details below are based on the deployment configuration supplied for this project. The repository's historical test report separately records local build, automated-test and 400-guest solver verification; those results should not be confused with an independent production security or load assessment.
+> **Project status:** The application is deployed on AWS Lightsail in the Mumbai region and is publicly accessible at [https://shaadindecember.duckdns.org](https://shaadindecember.duckdns.org). The deployment details below describe the supplied deployment configuration. They should not be confused with an independent production security or load assessment.
 
 ---
 
@@ -31,7 +31,7 @@ The repository implements a full-stack TypeScript application using React, Vite,
 
 ## What the application does
 
-Wedding seating is a constraint-heavy planning problem. The organizer must account for RSVP status, table capacity, accessibility, family groups, interpersonal relationships, guest preferences and changes that can happen close to the event. VivaahFlow brings those records and workflows into one local-first application.
+Wedding seating is a constraint-heavy planning problem. The organizer must account for RSVP status, table capacity, accessibility, family groups, interpersonal relationships, guest preferences and changes that can happen close to the event. Shaadi Seating brings those records and workflows into one local-first application.
 
 The supplied synthetic dataset represents one wedding with:
 
@@ -277,7 +277,7 @@ Node 24 is required by the project configuration and its native TypeScript / SQL
 
 ```bash
 git clone <your-repository-url>
-cd VivaahFlow-main
+cd Shaadi-Seating-main
 ```
 
 ### 2. Install dependencies
@@ -359,7 +359,7 @@ Example environment configuration (use your own values; do not commit credential
 ```bash
 HOST=127.0.0.1 \
 PORT=4173 \
-DB_PATH=/var/lib/vivaahflow/wedding.sqlite \
+DB_PATH=/var/lib/shaadi-seating/wedding.sqlite \
 SEED_DEMO=false \
 ORGANIZER_USERNAME=organizer \
 ORGANIZER_PASSWORD='replace-with-a-long-random-secret' \
@@ -408,12 +408,6 @@ npm run test:e2e
 | `npm run test:e2e` | Playwright browser journeys and responsive checks |
 
 The Playwright configuration uses the installed Microsoft Edge channel (`msedge`), one worker and a local test server. Its default port is `4187`; set `SHAADI_TEST_PORT` if that port is occupied. The browser suite uses isolated in-memory application storage. Build the frontend before running the browser suite.
-
-### Verification evidence supplied with this repository
-
-`FINAL_TEST_REPORT.md` records a local assessment dated 12 December 2026 using Node `v24.21.0` and npm `11.19.0`. It reports successful dependency installation, lint, type-check, production build, unit/integration tests, browser tests, API smoke assertions and solver performance probes. It records a valid 400-guest / 40-table result accepted by the independent validator. These are historical results from the report; they are not a claim that this README author reran the suite in every environment.
-
-The report and progress tracker differ in the reported number of end-to-end tests (the final report says three, while the progress tracker says two). The source archive also contains the OpenAPI JSON specification but does not contain the `postman/collections/Local Smoke` collection referenced by some documentation. Treat that collection command as unavailable unless the collection is added to the repository.
 
 ## HTTP API overview
 
@@ -483,7 +477,6 @@ The deployment uses one Lightsail instance. The React frontend and Node.js REST 
 ### Public links
 
 - **Live application:** [https://shaadindecember.duckdns.org](https://shaadindecember.duckdns.org)
-- **Source repository:** [github.com/mayankraj0508/shaadi_seating](https://github.com/mayankraj0508/shaadi_seating)
 
 ## Deployment architecture
 
@@ -682,7 +675,7 @@ For a live database, use an SQLite-consistent backup procedure (for example, SQL
 
 This is a single-instance demonstration deployment, not a highly available or horizontally scalable architecture. The Lightsail instance is the compute host; SQLite is local persistent storage; there is no separate database server, load balancer or multi-instance cluster.
 
-The deployment configuration documents HTTPS termination at Caddy, systemd process supervision and a private loopback Node listener. It does not by itself establish a formal security audit, disaster-recovery guarantee, continuous availability, external backup retention, or production load capacity. The historical `FINAL_TEST_REPORT.md` documents local project verification; it is not a cloud penetration test or a production load test.
+The deployment configuration documents HTTPS termination at Caddy, systemd process supervision and a private loopback Node listener. It does not by itself establish a formal security audit, disaster-recovery guarantee, continuous availability, external backup retention, or production load capacity.
 
 
 ## Known limitations
@@ -701,7 +694,7 @@ The deployment configuration documents HTTPS termination at Caddy, systemd proce
 ## Repository structure
 
 ```text
-VivaahFlow-main/
+Shaadi-Seating-main/
 ├── README.md
 ├── package.json
 ├── package-lock.json
