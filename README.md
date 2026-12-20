@@ -4,7 +4,7 @@
 
 The repository implements a full-stack TypeScript application using React, Vite, Node.js and SQLite. Its seating engine is a deterministic, bounded heuristic optimizer with an independent validator; it is **not** a machine-learning model and does **not** guarantee a globally optimal solution.
 
-> **Project status:** The application is deployed on AWS Lightsail in the Mumbai region and is publicly accessible at [https://shaadindecember.duckdns.org](https://shaadindecember.duckdns.org). The deployment details below describe the supplied deployment configuration. They should not be confused with an independent production security or load assessment.
+> **Project status:** The application is deployed on AWS Lightsail in the Mumbai region and is publicly accessible at [https://shaadiindecember.duckdns.org](https://shaadindecember.duckdns.org). The deployment details below describe the supplied deployment configuration. They should not be confused with an independent production security or load assessment.
 
 ---
 
@@ -476,7 +476,7 @@ The deployment uses one Lightsail instance. The React frontend and Node.js REST 
 
 ### Public links
 
-- **Live application:** [https://shaadindecember.duckdns.org](https://shaadindecember.duckdns.org)
+- **Live application:** [https://shaadiindecember.duckdns.org](https://shaadindecember.duckdns.org)
 
 ## Deployment architecture
 
