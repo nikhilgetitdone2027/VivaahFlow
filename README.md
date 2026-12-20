@@ -4,7 +4,7 @@
 
 The repository implements a full-stack TypeScript application using React, Vite, Node.js and SQLite. Its seating engine is a deterministic, bounded heuristic optimizer with an independent validator; it is **not** a machine-learning model and does **not** guarantee a globally optimal solution.
 
-> **Project status:** The application is deployed on AWS Lightsail in the Mumbai region and is publicly accessible at [https://shaadiindecember.duckdns.org](https://shaadindecember.duckdns.org). The deployment details below describe the supplied deployment configuration. They should not be confused with an independent production security or load assessment.
+> **Project status:** The application is deployed on AWS Lightsail in the Mumbai region at [https://shaadiindecember.duckdns.org](https://shaadiindecember.duckdns.org). The organizer area is protected by HTTP Basic Authentication; use the configured organizer username and password. Guest lookup links and the public `/find` page remain separate from the organizer route. Deployment details below describe the supplied configuration, not an independent production security or load assessment.
 
 ---
 
@@ -462,8 +462,8 @@ Organizer write requests include the current integer `revision`. A stale revisio
 | Operating system | Ubuntu Linux |
 | Instance resources | 2 vCPU, 1 GB RAM, 40 GB SSD |
 | Public IPv4 | `13.234.78.66` |
-| Public domain | [shaadindecember.duckdns.org](https://shaadindecember.duckdns.org) |
-| Application URL | [https://shaadindecember.duckdns.org](https://shaadindecember.duckdns.org) |
+| Public domain | [shaadiindecember.duckdns.org](https://shaadiindecember.duckdns.org) |
+| Application URL | [https://shaadiindecember.duckdns.org](https://shaadiindecember.duckdns.org) |
 | Node.js runtime | Node.js 24 |
 | Application listener | `127.0.0.1:4173` |
 | Reverse proxy / TLS | Caddy |
@@ -476,7 +476,8 @@ The deployment uses one Lightsail instance. The React frontend and Node.js REST 
 
 ### Public links
 
-- **Live application:** [https://shaadiindecember.duckdns.org](https://shaadindecember.duckdns.org)
+- **Live application:** [https://shaadiindecember.duckdns.org](https://shaadiindecember.duckdns.org)
+- The live host prompts for the configured HTTP Basic organizer credentials. Do not place the organizer password in source files, documentation or URLs.
 
 ## Deployment architecture
 
@@ -542,7 +543,7 @@ The deployment's recorded non-secret settings are:
 ```bash
 HOST=127.0.0.1
 PORT=4173
-PUBLIC_ORIGIN=https://shaadindecember.duckdns.org
+PUBLIC_ORIGIN=https://shaadiindecember.duckdns.org
 DB_PATH=/var/lib/shaadi/shaadi.sqlite
 SEED_DEMO=true
 ```
@@ -566,7 +567,7 @@ Organizer authentication is configured separately through `ORGANIZER_USERNAME` a
 The recorded Caddy site configuration is:
 
 ```caddyfile
-shaadindecember.duckdns.org {
+shaadiindecember.duckdns.org {
     reverse_proxy 127.0.0.1:4173
 }
 ```
@@ -618,7 +619,7 @@ The application exposes `GET /api/health`.
 curl http://127.0.0.1:4173/api/health
 
 # Check through the public HTTPS domain
-curl https://shaadindecember.duckdns.org/api/health
+curl https://shaadiindecember.duckdns.org/api/health
 
 # Check whether systemd considers the app active
 sudo systemctl is-active shaadi
